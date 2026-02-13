@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Gradient for the tangled thread -->
+    <linearGradient id="threadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8485C"/>
+      <stop offset="40%" stop-color="#D946A8"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    
+    <!-- Gradient for the call icon -->
+    <linearGradient id="callGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+
+    <!-- Background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B3A"/>
+      <stop offset="100%" stop-color="#2D2854"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect width="512" height="512" rx="108" ry="108" fill="url(#bgGrad)"/>
+
+  <!-- Icon centered -->
+  <g transform="translate(72, 148)">
+    <!-- Tangled thread lines (chaos) -->
+    <path d="M 30 110 C 50 40, 80 180, 100 100 C 120 20, 90 170, 130 105" 
+          stroke="url(#threadGrad)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M 15 135 C 40 70, 70 200, 95 120 C 115 45, 85 175, 125 125" 
+          stroke="url(#threadGrad)" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.3"/>
+    <path d="M 45 90 C 60 45, 85 155, 105 85 C 118 35, 100 150, 135 100" 
+          stroke="url(#threadGrad)" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.25"/>
+    
+    <!-- Main flowing thread connecting to video icon -->
+    <path d="M 35 110 C 65 60, 80 160, 115 108 C 135 80, 148 95, 158 100 L 158 100" 
+          stroke="url(#threadGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+    <!-- Video camera body -->
+    <rect x="158" y="68" width="130" height="80" rx="20" ry="20" fill="url(#callGrad)"/>
+    
+    <!-- Video camera lens triangle -->
+    <polygon points="300,82 338,108 300,134" fill="url(#callGrad)" opacity="0.85"/>
+    
+    <!-- Connect dot in camera -->
+    <circle cx="223" cy="108" r="11" fill="white" opacity="0.9"/>
+  </g>
+</svg>

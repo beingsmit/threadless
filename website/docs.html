@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docs — Threadless</title>
+  <meta name="description" content="Documentation for Threadless — setup, configuration, deployment, and API reference.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><img src="threadless-icon.svg" alt="Threadless" class="nav-logo-icon"><span>thread</span>less</a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="docs.html" style="color: var(--color-primary);">Docs</a></li>
+        <li><a href="https://github.com/YOUR_USERNAME/threadless" class="btn btn-secondary" style="padding: 8px 20px;">GitHub</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Docs -->
+  <section class="section" style="padding-top: 40px;">
+    <div class="container">
+      <button class="sidebar-toggle">Menu</button>
+      <div class="docs-layout">
+
+        <!-- Sidebar -->
+        <aside class="docs-sidebar">
+          <ul>
+            <li class="sidebar-label">Getting Started</li>
+            <li><a href="#getting-started">Overview</a></li>
+            <li><a href="#slack-app-setup">Slack App Setup</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#local-development">Local Development</a></li>
+
+            <li class="sidebar-label">Configuration</li>
+            <li><a href="#environment-variables">Environment Variables</a></li>
+            <li><a href="#slash-commands">Slash Commands</a></li>
+            <li><a href="#ai-setup">AI Setup (BYOK)</a></li>
+
+            <li class="sidebar-label">Deployment</li>
+            <li><a href="#docker">Docker</a></li>
+            <li><a href="#railway">Railway</a></li>
+            <li><a href="#render">Render</a></li>
+            <li><a href="#heroku">Heroku</a></li>
+            <li><a href="#cloud-run">Google Cloud Run</a></li>
+
+            <li class="sidebar-label">Reference</li>
+            <li><a href="#architecture">Architecture</a></li>
+          </ul>
+        </aside>
+
+        <!-- Content -->
+        <main class="docs-content">
+
+          <!-- Getting Started -->
+          <h2 id="getting-started">Getting Started</h2>
+          <p>Threadless is a self-hosted Slack bot that monitors thread reply counts and suggests video calls when conversations get too long. It optionally uses AI to provide context-aware reasons for the suggestion.</p>
+          <p><strong>Requirements:</strong> Node.js 18+ and a Slack workspace where you can install apps.</p>
+
+          <!-- Slack App Setup -->
+          <h2 id="slack-app-setup">Slack App Setup</h2>
+          <p>Create a new Slack app to get the tokens Threadless needs.</p>
+          <ol>
+            <li>Go to <a href="https://api.slack.com/apps">api.slack.com/apps</a> and click <strong>Create New App</strong> > <strong>From scratch</strong></li>
+            <li>Name it (e.g., "Threadless") and select your workspace</li>
+            <li>
+              <strong>Enable Socket Mode:</strong> Settings > Socket Mode > Toggle on.
+              Generate an App-Level Token with <code>connections:write</code> scope.
+              This is your <code>SLACK_APP_TOKEN</code> (<code>xapp-...</code>)
+            </li>
+            <li>
+              <strong>Add Bot Token Scopes:</strong> OAuth & Permissions > Scopes:
+              <ul>
+                <li><code>chat:write</code> — Send messages</li>
+                <li><code>channels:history</code> — Read public channel messages</li>
+                <li><code>groups:history</code> — Read private channel messages</li>
+                <li><code>channels:read</code> — Get channel info</li>
+                <li><code>groups:read</code> — Get private channel info</li>
+                <li><code>commands</code> — Register slash commands</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Subscribe to Bot Events:</strong> Event Subscriptions > Subscribe to bot events:
+              <ul>
+                <li><code>message.channels</code></li>
+                <li><code>message.groups</code> (for private channels)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Register Slash Commands:</strong> Slash Commands > Create:
+              <ul>
+                <li><code>/thread-threshold</code> — "Set reply count threshold"</li>
+                <li><code>/thread-mute</code> — "Mute thread monitor in this channel"</li>
+                <li><code>/thread-unmute</code> — "Unmute thread monitor in this channel"</li>
+              </ul>
+            </li>
+            <li><strong>Install to Workspace:</strong> Install App > Install. Copy the <strong>Bot Token</strong> (<code>xoxb-...</code>) and <strong>Signing Secret</strong> (from Basic Information).</li>
+            <li><strong>Set App Icon (optional):</strong> Basic Information > Display Information > Upload the <code>threadless-icon.svg</code> as the app icon (convert to PNG first — Slack requires PNG/JPG, min 512×512px).</li>
+          </ol>
+
+          <!-- Installation -->
+          <h2 id="installation">Installation</h2>
+          <div class="code-block">
+            <button class="copy-btn">Copy</button>
+            <code>git clone https://github.com/YOUR_USERNAME/threadless.git<br>cd threadless<br>npm install<br>cp .env.example .env</code>
+          </div>
+          <p>Edit <code>.env</code> with your Slack tokens, then:</p>
+          <div class="code-block">
+            <button class="copy-btn">Copy</button>
+            <code>npm start</code>
+          </div>
+          <p>Invite the bot to a channel: <code>/invite @Threadless</code></p>
+
+          <!-- Local Development -->
+          <h2 id="local-development">Local Development</h2>
+          <p>For local testing and iteration, use the dev script which auto-restarts on file changes:</p>
+          <div class="code-block">
+            <button class="copy-btn">Copy</button>
+            <code>npm run dev</code>
+          </div>
+          <p>This uses Node's built-in <code>--watch</code> flag (Node 18+). Every time you save a file, the bot restarts automatically — no need to manually stop and start.</p>
+          <p><strong>Tip:</strong> Your computer needs to stay running while the bot is active locally. For always-on hosting, see the <a href="#deployment">Deployment</a> section.</p>
+
+          <!-- Environment Variables -->
+          <h2 id="environment-variables">Environment Variables</h2>
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Required</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>SLACK_BOT_TOKEN</code></td>
+                <td>Yes</td>
+                <td>-</td>
+                <td>Bot token (<code>xoxb-</code>)</td>
+              </tr>
+              <tr>
+                <td><code>SLACK_APP_TOKEN</code></td>
+                <td>Yes</td>
+                <td>-</td>
+                <td>App-level token (<code>xapp-</code>) for Socket Mode</td>
+              </tr>
+              <tr>
+                <td><code>SLACK_SIGNING_SECRET</code></td>
+                <td>Yes</td>
+                <td>-</td>
+                <td>Signing secret</td>
+              </tr>
+              <tr>
+                <td><code>THREAD_THRESHOLD</code></td>
+                <td>No</td>
+                <td><code>5</code></td>
+                <td>Replies before first suggestion</td>
+              </tr>
+              <tr>
+                <td><code>REPEAT_INTERVAL</code></td>
+                <td>No</td>
+                <td>Same as threshold</td>
+                <td>Re-suggest every N messages after first alert</td>
+              </tr>
+              <tr>
+                <td><code>ANTHROPIC_API_KEY</code></td>
+                <td>No</td>
+                <td>-</td>
+                <td>Anthropic Claude API key</td>
+              </tr>
+              <tr>
+                <td><code>OPENAI_API_KEY</code></td>
+                <td>No</td>
+                <td>-</td>
+                <td>OpenAI API key</td>
+              </tr>
+              <tr>
+                <td><code>GOOGLE_API_KEY</code></td>
+                <td>No</td>
+                <td>-</td>
+                <td>Google Gemini API key</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Slash Commands -->
+          <h2 id="slash-commands">Slash Commands</h2>
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Example</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/thread-threshold</code></td>
+                <td><code>/thread-threshold 10</code></td>
+                <td>Set the reply count threshold for suggestions</td>
+              </tr>
+              <tr>
+                <td><code>/thread-mute</code></td>
+                <td><code>/thread-mute</code></td>
+                <td>Mute the bot in the current channel</td>
+              </tr>
+              <tr>
+                <td><code>/thread-unmute</code></td>
+                <td><code>/thread-unmute</code></td>
+                <td>Re-enable the bot in the current channel</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>All command responses are ephemeral — only you can see them.</p>
+
+          <!-- AI Setup -->
+          <h2 id="ai-setup">AI Setup (BYOK)</h2>
+          <p>Threadless supports <strong>Bring Your Own Key</strong> — provide one API key and the bot auto-detects the provider. If no key is set, the bot still works with generic messages.</p>
+
+          <h3>Supported Providers</h3>
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Env Variable</th>
+                <th>Model</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Anthropic</td>
+                <td><code>ANTHROPIC_API_KEY</code></td>
+                <td>claude-sonnet-4-20250514</td>
+              </tr>
+              <tr>
+                <td>OpenAI</td>
+                <td><code>OPENAI_API_KEY</code></td>
+                <td>gpt-4o-mini</td>
+              </tr>
+              <tr>
+                <td>Google</td>
+                <td><code>GOOGLE_API_KEY</code></td>
+                <td>gemini-2.0-flash</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Uncomment exactly one key in your <code>.env</code>:</p>
+          <div class="code-block">
+            <button class="copy-btn">Copy</button>
+            <code># Pick one:<br>ANTHROPIC_API_KEY=sk-ant-your-key-here<br># OPENAI_API_KEY=sk-your-key-here<br># GOOGLE_API_KEY=AI-your-key-here</code>
+          </div>
+          <p>If multiple keys are set, priority order is: Anthropic > OpenAI > Google.</p>
+
+          <!-- Deployment -->
+          <h2 id="deployment" style="border-top: none; padding-top: 0;">Deployment</h2>
+
+          <h3 id="docker">Docker</h3>
+          <div class="code-block">
+            <button class="copy-btn">Copy</button>
+            <code>docker build -t threadless .<br>docker run --env-file .env threadless</code>
+          </div>
+
+          <h3 id="railway">Railway</h3>
+          <p>Click the button below or connect your GitHub repo. Railway auto-detects Node.js and uses <code>railway.toml</code>.</p>
+          <p><a href="https://railway.app/template?template=https://github.com/YOUR_USERNAME/threadless"><img src="https://railway.app/button.svg" alt="Deploy on Railway" style="height: 40px;"></a></p>
+
+          <h3 id="render">Render</h3>
+          <p>Click deploy or connect your repo. Render uses <code>render.yaml</code> for configuration.</p>
+          <p><a href="https://render.com/deploy?repo=https://github.com/YOUR_USERNAME/threadless"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" style="height: 40px;"></a></p>
+
+          <h3 id="heroku">Heroku</h3>
+          <p>Click deploy or push to Heroku. Uses <code>Procfile</code> with a <code>worker</code> dyno (not web — Socket Mode has no HTTP server).</p>
+          <p><a href="https://heroku.com/deploy?template=https://github.com/YOUR_USERNAME/threadless"><img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku" style="height: 40px;"></a></p>
+
+          <h3 id="cloud-run">Google Cloud Run</h3>
+          <div class="code-block">
+            <button class="copy-btn">Copy</button>
+            <code># Build and push<br>gcloud builds submit --tag gcr.io/PROJECT_ID/threadless<br><br># Deploy with min 1 instance (Socket Mode needs persistent connection)<br>gcloud run deploy threadless \<br>  --image gcr.io/PROJECT_ID/threadless \<br>  --no-allow-unauthenticated \<br>  --min-instances=1 \<br>  --set-env-vars="SLACK_BOT_TOKEN=xoxb-...,SLACK_APP_TOKEN=xapp-...,SLACK_SIGNING_SECRET=..."</code>
+          </div>
+          <p><strong>Note:</strong> <code>--min-instances=1</code> is required because Socket Mode maintains a persistent WebSocket connection — it cannot scale to zero.</p>
+
+          <!-- Architecture -->
+          <h2 id="architecture">Architecture</h2>
+          <div class="code-block">
+            <button class="copy-btn">Copy</button>
+            <code>app.js              Entry point, wires all modules<br>src/<br>  config.js         Centralized env config + LLM auto-detection<br>  llm.js            LLM provider abstraction (Anthropic/OpenAI/Gemini)<br>  analyzer.js       Fetches thread messages, calls LLM for analysis<br>  commands.js       Slash command handlers<br>  message.js        Block Kit message builder with CTA buttons</code>
+          </div>
+          <p><strong>Dependencies:</strong> Only 2 runtime packages — <code>@slack/bolt</code> and <code>dotenv</code>. LLM calls use native <code>fetch()</code> (Node 18+).</p>
+          <p><strong>Storage:</strong> In-memory <code>Map</code> for thread tracking. No database required. State resets on restart.</p>
+
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <a href="index.html">Threadless</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/YOUR_USERNAME/threadless">GitHub</a>
+        &nbsp;&middot;&nbsp;
+        MIT License
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

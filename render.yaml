@@ -1,0 +1,23 @@
+services:
+  - type: worker
+    name: threadless
+    runtime: node
+    buildCommand: npm ci --omit=dev
+    startCommand: node app.js
+    envVars:
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_APP_TOKEN
+        sync: false
+      - key: SLACK_SIGNING_SECRET
+        sync: false
+      - key: THREAD_THRESHOLD
+        sync: false
+      - key: REPEAT_INTERVAL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false

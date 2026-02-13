@@ -1,0 +1,50 @@
+{
+  "name": "threadless",
+  "description": "Slack bot that monitors long threads and suggests video calls with AI-powered analysis",
+  "keywords": ["slack", "bot", "ai"],
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  },
+  "env": {
+    "SLACK_BOT_TOKEN": {
+      "description": "Bot token (xoxb-)",
+      "required": true
+    },
+    "SLACK_APP_TOKEN": {
+      "description": "App-level token (xapp-) for Socket Mode",
+      "required": true
+    },
+    "SLACK_SIGNING_SECRET": {
+      "description": "Signing secret from Basic Information",
+      "required": true
+    },
+    "THREAD_THRESHOLD": {
+      "description": "Reply count before first suggestion",
+      "value": "5"
+    },
+    "REPEAT_INTERVAL": {
+      "description": "Re-suggest every N messages after first alert",
+      "value": "5"
+    },
+    "ANTHROPIC_API_KEY": {
+      "description": "Anthropic API key for AI analysis (optional)",
+      "required": false
+    },
+    "OPENAI_API_KEY": {
+      "description": "OpenAI API key for AI analysis (optional)",
+      "required": false
+    },
+    "GOOGLE_API_KEY": {
+      "description": "Google AI API key for AI analysis (optional)",
+      "required": false
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
+}

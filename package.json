@@ -1,0 +1,19 @@
+{
+  "name": "threadless",
+  "version": "2.0.0",
+  "description": "Slack bot that monitors long threads and suggests video calls with AI-powered sentiment analysis",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "@slack/bolt": "^4.1.0",
+    "dotenv": "^16.4.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "keywords": ["slack", "bot", "thread", "video-call", "huddle", "ai", "sentiment-analysis"]
+}

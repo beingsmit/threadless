@@ -1,0 +1,7 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "node app.js"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 5

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threadless — Turn Endless Slack Threads into Quick Calls</title>
+  <meta name="description" content="Open-source Slack bot that monitors long threads and suggests video calls with AI-powered sentiment analysis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><img src="threadless-icon.svg" alt="Threadless" class="nav-logo-icon"><span>thread</span>less</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#deploy">Deploy</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="https://github.com/YOUR_USERNAME/threadless" class="btn btn-secondary" style="padding: 8px 20px;">GitHub</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <img src="threadless-icon.svg" alt="Threadless" class="hero-logo">
+      <div class="hero-badge">Open Source &middot; Self-Hosted &middot; BYOK</div>
+      <h1>Turn endless threads<br>into <span class="gradient">quick calls</span></h1>
+      <p>Threadless monitors your Slack threads and nudges your team to hop on a video call when conversations go too long — with AI-powered context for why.</p>
+      <div class="hero-buttons">
+        <a href="docs.html#getting-started" class="btn btn-primary">Get Started</a>
+        <a href="https://github.com/YOUR_USERNAME/threadless" class="btn btn-secondary">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Everything you need</h2>
+        <p>Smart thread monitoring with zero configuration overhead.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#129504;</div>
+          <h3>AI Sentiment Analysis</h3>
+          <p>Uses your own LLM key to analyze thread context and explain exactly why a call would help — disagreements, going in circles, complex decisions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9889;</div>
+          <h3>Slash Commands</h3>
+          <p>Adjust thresholds and mute channels at runtime. No restarts, no config file changes. Just <code>/thread-threshold 10</code>.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128222;</div>
+          <h3>One-Click CTAs</h3>
+          <p>Buttons to start a Slack Huddle, launch Zoom, or schedule a Google Calendar meeting — right in the thread.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128274;</div>
+          <h3>Self-Hosted &amp; BYOK</h3>
+          <p>Bring your own API key (Anthropic, OpenAI, or Gemini). Deploy anywhere. Your data never touches our servers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>Up and running in minutes</h2>
+        <p>Three steps. No credit card. No vendor lock-in.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Create a Slack App</h3>
+          <p>Set up a new Slack app with Socket Mode enabled. Takes about 5 minutes with our step-by-step guide.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Add your tokens</h3>
+          <p>Paste your Slack tokens into the <code>.env</code> file. Optionally add an LLM key for AI-powered analysis.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Deploy &amp; invite</h3>
+          <p>Run locally or deploy with one click. Invite the bot to your channels and it starts working immediately.</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 48px;">
+        <div class="code-block" style="display: inline-block; text-align: left; max-width: 420px;">
+          <button class="copy-btn">Copy</button>
+          <code>npm install<br>cp .env.example .env<br>npm start</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deploy -->
+  <section class="section section-alt" id="deploy">
+    <div class="container">
+      <div class="section-header">
+        <h2>One-click deploy</h2>
+        <p>Deploy to your favorite platform in seconds.</p>
+      </div>
+      <div class="deploy-buttons">
+        <a href="https://railway.app/template?template=https://github.com/YOUR_USERNAME/threadless">
+          <img src="https://railway.app/button.svg" alt="Deploy on Railway">
+        </a>
+        <a href="https://render.com/deploy?repo=https://github.com/YOUR_USERNAME/threadless">
+          <img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render">
+        </a>
+        <a href="https://heroku.com/deploy?template=https://github.com/YOUR_USERNAME/threadless">
+          <img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy to Heroku">
+        </a>
+      </div>
+      <p style="text-align: center; margin-top: 24px; color: var(--color-text-muted); font-size: 0.88rem;">
+        Also supports Docker and Google Cloud Run. <a href="docs.html#deployment">See all options</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Built for teams that talk too much in threads.
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/YOUR_USERNAME/threadless">GitHub</a>
+        &nbsp;&middot;&nbsp;
+        <a href="docs.html">Docs</a>
+        &nbsp;&middot;&nbsp;
+        MIT License
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
